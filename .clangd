@@ -1,0 +1,6 @@
+CompileFlags:
+#  Compiler: "x86_64-w64-mingw32-g++"
+#  Compiler: "clang++"
+  Compiler: "g++"
+  Add:
+    - "-I/usr/include/qt6"
