@@ -3,29 +3,37 @@
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QLabel>
+#include <QtMultimedia/QAudioOutput>
+#include <QtMultimedia/QMediaPlayer>
+#include <QtMultimediaWidgets/QVideoWidget>
 
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
 
     QWidget window;
     window.setWindowTitle("BVLC");
-    window.resize(300, 150);
 
-    QVBoxLayout *layout = new QVBoxLayout(&window);
+    QVBoxLayout* layout = new QVBoxLayout(&window);
+
+    QAudioOutput* audioOutput = new QAudioOutput();
+    audioOutput->setVolume(0.5);
+    QMediaPlayer* player = new QMediaPlayer();
+    player->setAudioOutput(audioOutput);
+    //connect(player, &QMediaPlayer::positionChanged, this, &MediaExample::positionChanged);
+    player->setSource(QUrl::fromLocalFile("/media/D/Pulpit2-desktop2/Wideo/video-2026-04-12_11-03-33 (trimmed).mp4"));
+    player->play();
+
+    QVideoWidget* video = new QVideoWidget();
+    player->setVideoOutput(video);
 
     QLabel *label = new QLabel("Press the button below:", &window);
     label->setAlignment(Qt::AlignCenter);
 
     QPushButton *button = new QPushButton("Press me!", &window);
 
+    layout->addWidget(video);
     layout->addWidget(label);
     layout->addWidget(button);
-
-    int counter = 0;
-    QObject::connect(button, &QPushButton::clicked, [label, &counter]() {
-        counter++;
-        label->setText(QString("Pressed %1 times!").arg(counter));
-    });
 
     window.show();
     return app.exec();
