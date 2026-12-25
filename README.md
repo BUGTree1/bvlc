@@ -1,5 +1,5 @@
 <p align="center">
-<img src="BVLC.png" alt="icon" width="200"/>
+<img src="assets/BVLC.png" alt="icon" width="200"/>
 </p>
 
 > [!CAUTION]
